@@ -1,0 +1,4 @@
+[ 2026-12-15 19:32:04,002 ] 56 root - INFO - Performed Train Test Split
+[ 2026-12-15 19:32:04,002 ] 59 root - INFO - Exporting train and test file path.
+[ 2026-12-15 19:32:04,050 ] 66 root - INFO - Exported train and test file path.
+[ 2026-12-15 19:32:04,050 ] 14 root - INFO - Initiate Data Ingestion
