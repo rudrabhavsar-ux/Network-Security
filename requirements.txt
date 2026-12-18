@@ -5,4 +5,6 @@ scikit-learn
 pymongo
 certifi
 setuptools
+dill
+pyaml
 #-e .
