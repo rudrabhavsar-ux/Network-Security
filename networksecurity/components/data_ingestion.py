@@ -67,7 +67,7 @@ class DataIngestion:
         except Exception as e:
             raise NetworkSecurityException(e,sys)
 
-    def initialise_data(self):
+    def initialise_data_ingestion(self):
         try:
             dataframe=self.export_collection()
             dataframe=self.extract_data_feature_store(dataframe=dataframe)
