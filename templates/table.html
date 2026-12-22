@@ -1,21 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Data Table</title>
-    <style>
-        table {
-            border-collapse: collapse;
-            width: 100%;
-        }
-        th, td {
-            border: 1px solid black;
-            padding: 8px;
-            text-align: left;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#171a2b;--panel:#20243a;--line:#353a58;--text:#e9e7f2;--muted:#9da1bd;--accent:#a9a4ff;--bad:#ff8f87;--good:#6fd6c0}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;min-height:100vh;padding:48px 24px}
+h1{font:600 clamp(2rem,6vw,3.5rem)/1.05 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+p{color:var(--muted)} a{color:var(--accent)}
+button,.button{background:var(--accent);color:var(--bg);border:0;border-radius:8px;padding:13px 24px;font:600 1rem "Instrument Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+main{max-width:1100px;margin:auto}
+header{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end;margin-bottom:28px}
+.bad{color:var(--bad)} .good{color:var(--good)}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--good);margin:12px 0 28px}
+.bar i{background:var(--bad)}
+.wrap{overflow:auto;max-height:65vh;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;white-space:nowrap}
+th,td{padding:10px 16px;border-bottom:1px solid var(--line);text-align:left}
+th{position:sticky;top:0;background:var(--panel);color:var(--muted);z-index:1}
+th:first-child,td:first-child{position:sticky;left:0;background:var(--panel)}
+th:first-child{z-index:2}
+td:first-child{font-weight:600}
+</style>
 </head>
 <body>
-    <h2>Predicted Data</h2>
-    {{ table | safe }}
+<main>
+  <header>
+    <div>
+      <h1>{{ total }} websites checked</h1>
+      <p><span class="bad">{{ phishing }} phishing</span>, <span class="good">{{ legitimate }} legitimate</span></p>
+    </div>
+    <a class="button" href="/">Check another file</a>
+  </header>
+  <div class="bar"><i style="width:{{ (phishing / total * 100) if total else 0 }}%"></i></div>
+  <div class="wrap">{{ table | safe }}</div>
+</main>
+<script>
+document.querySelectorAll('td:first-child').forEach(c=>c.className=c.textContent==='Phishing'?'bad':'good');
+</script>
 </body>
 </html>
